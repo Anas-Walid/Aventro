@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avento - Arduino Chapter</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="Aventro-removebg-preview.png">
+</head>
+<body class="dark-theme">
+  <nav class="topnav">
+    <div class="brand" onclick="location.href='avento_home.html'">
+      <img src="Aventro-removebg-preview.png" alt="Avento Logo" height="30" width="30">
+      Avento Arduino
+    </div>
+    <div class="nav-links">
+      <a href="avento_home.html">Home</a>
+      <a href="avento_html_lessons.html">HTML</a>
+      <a href="avento_css_lessons.html">CSS</a>
+      <a href="avento_js_lessons.html">JavaScript</a>
+      <a href="avento_python_lessons.html">Python</a>
+      <a href="avento_arduino_lessons.html" class="active">Arduino</a>
+      <a href="avento_sandbox_editor.html">Practice</a>
+      <a href="avento_quizzes.html">Quiz</a>
+      <a href="avento_ai_assistant.html" class="ai-nav-btn">✨ AI</a>
+      <a href="avento_auth_portal.html" class="auth-nav-btn">🔑 Account</a>
+      <button id="theme-toggle" title="Switch Theme">🌙</button>
+    </div>
+  </nav>
+
+  <div class="tab">
+    <button class="tablinks active" onclick="switchTab(1)">1. Setup &amp; Loop</button>
+    <button class="tablinks" onclick="switchTab(2)">2. Digital Output</button>
+    <button class="tablinks" onclick="switchTab(3)">3. Blink &amp; Delay</button>
+    <button class="tablinks" onclick="switchTab(4)">4. Digital Input</button>
+    <button class="tablinks" onclick="switchTab(5)">5. Analog Sensors</button>
+    <button class="tablinks" onclick="switchTab(6)">6. PWM Brightness</button>
+    <button class="tablinks" onclick="switchTab(7)">7. Buzzers &amp; Sound</button>
+    <button class="tablinks" onclick="switchTab(8)">8. Serial Monitor</button>
+    <button class="tablinks" onclick="switchTab(9)">9. Safe Wiring</button>
+    <button class="tablinks" onclick="switchTab(10)">10. Desk Gadgets</button>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h3>Arduino Modules</h3>
+      <div class="ta">
+        <a href="avento_home.html">← Back to Home</a>
+        <a href="avento_python_lessons.html">← Back to Python</a>
+        <a href="avento_flashcards.html">Study Flashcards</a>
+        <a href="avento_quizzes.html">Take Quiz</a>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="lesson-tab-content" id="tab-1">
+        <h1>Tab 1: <code>setup()</code> and <code>loop()</code></h1>
+        <p>Every Arduino sketch runs <code>setup()</code> once at startup, then repeats <code>loop()</code> forever.</p>
+        <div class="code-box">void setup() {
+  // Runs once when powered or reset
+}
+
+void loop() {
+  // Runs over and over in a loop
+}</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-2" style="display:none;">
+        <h1>Tab 2: Digital Output (<code>pinMode</code> &amp; <code>digitalWrite</code>)</h1>
+        <p>Configure a pin as <code>OUTPUT</code> and send <code>HIGH</code> (on) or <code>LOW</code> (off).</p>
+        <div class="code-box">const int ledPin = 13;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(ledPin, HIGH);
+}</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-3" style="display:none;">
+        <h1>Tab 3: Blink &amp; Timing (<code>delay</code>)</h1>
+        <p>Use <code>delay(ms)</code> (in milliseconds, where <code>1000</code> = 1 second) to pause between states.</p>
+        <div class="code-box">void loop() {
+  digitalWrite(13, HIGH);
+  delay(500);
+  digitalWrite(13, LOW);
+  delay(500);
+}</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-4" style="display:none;">
+        <h1>Tab 4: Digital Input (Buttons &amp; Switches)</h1>
+        <p>Read button presses with <code>digitalRead()</code> and react with an <code>if</code> statement.</p>
+        <div class="code-box">const int btnPin = 2;
+
+void setup() {
+  pinMode(btnPin, INPUT_PULLUP);
+  pinMode(13, OUTPUT);
+}
+
+void loop() {
+  int state = digitalRead(btnPin);
+  digitalWrite(13, state == LOW ? HIGH : LOW);
+}</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-5" style="display:none;">
+        <h1>Tab 5: Analog Sensors (<code>analogRead</code>)</h1>
+        <p>Analog pins read changing sensor values (such as light or knob position) instead of just on/off.</p>
+        <div class="code-box">void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  int reading = analogRead(A0);
+  Serial.println(reading);
+  delay(200);
+}</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-6" style="display:none;">
+        <h1>Tab 6: PWM Brightness (<code>analogWrite</code>)</h1>
+        <p>On PWM pins (marked with <code>~</code> on many boards), <code>analogWrite(pin, 0..255)</code> fades LEDs smoothly.</p>
+        <div class="code-box">void loop() {
+  for (int duty = 0; duty &lt;= 255; duty += 15) {
+    analogWrite(9, duty);
+    delay(40);
+  }
+}</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-7" style="display:none;">
+        <h1>Tab 7: Buzzers &amp; Sound Alerts (<code>tone</code>)</h1>
+        <p>Play simple notes or alert beeps on a piezo buzzer with <code>tone()</code> and <code>noTone()</code>.</p>
+        <div class="code-box">void loop() {
+  tone(8, 880, 200);
+  delay(1000);
+}</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-8" style="display:none;">
+        <h1>Tab 8: Serial Monitor Debugging</h1>
+        <p>Print sensor readings and status messages over USB to see what your circuit is doing in real time.</p>
+        <div class="code-box">void setup() {
+  Serial.begin(9600);
+  Serial.println("Avento Arduino Ready");
+}
+
+void loop() {}</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-9" style="display:none;">
+        <h1>Tab 9: Safe Low-Voltage &amp; Simulator Habits</h1>
+        <p>Test circuits in a browser simulator first, keep power to safe USB/low-voltage levels, and always use resistors with LEDs.</p>
+        <div class="code-box">// Checklist before wiring:
+// 1. Test logic &amp; pin numbers in a simulator first
+// 2. Disconnect power while moving wires
+// 3. Pair LEDs with current-limiting resistors</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-10" style="display:none;">
+        <h1>Tab 10: Small Desk &amp; Study Gadgets</h1>
+        <p>Combine a button, LED, or buzzer into a simple desk reminder or focus timer—and pair it with a Python script on your PC.</p>
+        <div class="code-box">bool focusOn = false;
+
+void loop() {
+  if (digitalRead(2) == LOW) {
+    focusOn = !focusOn;
+    digitalWrite(13, focusOn ? HIGH : LOW);
+    delay(300);
+  }
+}</div>
+      </div>
+    </main>
+  </div>
+
+  <script src="lesson_games.js"></script>
+  <script>
+    function switchTab(num) {
+      for (let i = 1; i <= 10; i++) {
+        document.getElementById('tab-' + i).style.display = (i === num) ? 'block' : 'none';
+      }
+      document.querySelectorAll('.tablinks').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === num - 1);
+      });
+    }
+    initAventoLessonGames('arduino');
+  </script>
+  <script src="mode.js"></script>
+</body>
+</html>

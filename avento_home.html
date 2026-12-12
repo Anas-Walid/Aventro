@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Avento - Learn Web Development</title>
+  <title>Avento - Play, Code &amp; Build</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="Aventro-removebg-preview.png">
 </head>
-<body>
+<body class="dark-theme">
 
   <nav class="topnav">
-    <div class="brand">
-      <img src="Aventro-removebg-preview.png" alt="Avento Logo" height="30" width="30" onclick="location.href='avento_home.html'" style="cursor:pointer;">
+    <div class="brand" onclick="location.href='avento_home.html'">
+      <img src="Aventro-removebg-preview.png" alt="Avento Logo" height="30" width="30">
       Avento
     </div>
     <div class="nav-links">
@@ -19,18 +20,55 @@
       <a href="avento_html_lessons.html">HTML</a>
       <a href="avento_css_lessons.html">CSS</a>
       <a href="avento_js_lessons.html">JavaScript</a>
-      <a href="avento_ai_assistant.html" class="ai-nav-btn">✨ Aveno AI</a>
+
+      <div class="mega-dropdown">
+        <button type="button" class="mega-dropbtn" id="moreLanguagesBtn">
+          More Languages <i class="fa fa-caret-down"></i>
+        </button>
+        <div class="mega-menu-panel">
+          <div class="mega-menu-header">
+            <h3>Avento Languages &amp; Hardware Mega Menu</h3>
+            <span style="font-size:0.8rem; color:var(--text-muted);">Choose a track or test in the sandbox</span>
+          </div>
+          <div class="mega-menu-grid">
+            <div class="mega-column">
+              <h4>Web Development</h4>
+              <a href="avento_html_lessons.html">HTML (10 Tabs + Games)</a>
+              <a href="avento_css_lessons.html">CSS (10 Tabs + Games)</a>
+              <a href="avento_js_lessons.html">JavaScript (10 Tabs + Games)</a>
+            </div>
+            <div class="mega-column">
+              <h4>Scripts &amp; Logic</h4>
+              <a href="avento_python_lessons.html">Python (10 Tabs + Games)</a>
+              <a href="avento_sandbox_editor.html">Multi-File Code Sandbox</a>
+              <a href="avento_flashcards.html">Study Flashcards</a>
+            </div>
+            <div class="mega-column">
+              <h4>Hardware &amp; Next Up</h4>
+              <a href="avento_arduino_lessons.html">Arduino C/C++ (10 Tabs + Games)</a>
+              <span class="mega-muted-item">C# &amp; SQL — Coming Soon</span>
+              <a href="avento_quizzes.html">Knowledge Check Quizzes</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <a href="avento_sandbox_editor.html">Practice</a>
       <a href="avento_quizzes.html">Quiz</a>
+      <a href="avento_ai_assistant.html" class="ai-nav-btn">✨ Aveno AI</a>
       <a href="avento_auth_portal.html" class="auth-nav-btn">🔑 Account</a>
-      <button id="theme-toggle">🌙</button>
+      <button id="theme-toggle" title="Switch Theme">🌙</button>
     </div>
   </nav>
 
   <div class="tab">
+    <button class="tablinks active" onclick="location.href='avento_home.html'">Home Hub</button>
     <button class="tablinks" onclick="location.href='avento_html_lessons.html'">HTML Chapter</button>
     <button class="tablinks" onclick="location.href='avento_css_lessons.html'">CSS Chapter</button>
     <button class="tablinks" onclick="location.href='avento_js_lessons.html'">JS Chapter</button>
+    <button class="tablinks" onclick="location.href='avento_python_lessons.html'">Python Chapter</button>
+    <button class="tablinks" onclick="location.href='avento_arduino_lessons.html'">Arduino Chapter</button>
+    <button class="tablinks" onclick="document.getElementById('game-hook').scrollIntoView({ behavior: 'smooth' })">Play Mini-Game</button>
   </div>
 
   <div class="layout">
@@ -41,6 +79,8 @@
         <a href="avento_html_lessons.html">HTML Course</a>
         <a href="avento_css_lessons.html">CSS Course</a>
         <a href="avento_js_lessons.html">JavaScript Course</a>
+        <a href="avento_python_lessons.html">Python Course</a>
+        <a href="avento_arduino_lessons.html">Arduino Course</a>
         <a href="avento_flashcards.html">Study Flashcards</a>
         <a href="avento_sandbox_editor.html">Practice Sandbox</a>
         <a href="avento_quizzes.html">Interactive Quizzes</a>
@@ -50,20 +90,128 @@
 
     <main class="content">
       <section class="course-intro">
-        <h1>Welcome to Avento Hub</h1>
-        <p>Master modern web development step-by-step through interconnected chapters, interactive sandboxes, and AI assistance[cite: 15].</p>
+        <h1>Welcome to Avento</h1>
+        <p>Start by playing a quick game or exploring code—from web basics to Python logic and Arduino hardware ideas.</p>
+
         <div class="goal-box">
-          <h3>Platform Highlights</h3>
+          <h3>Platform Structure</h3>
           <ul>
-            <li>10 Modular Tabs per Chapter for Extensive Lessons</li>
-            <li>Live Multi-Tab Code Sandbox Playground</li>
-            <li>Interactive Quizzes and 3D Flashcards</li>
-            <li>Persistent Local Storage & Theme Switching</li>
+            <li>Play-First Mini-Games with a "Peek at the Code" toggle for friends</li>
+            <li>Structured Web Tracks (HTML, CSS, JavaScript) + Expansion Tracks (Python, C/C++ for Arduino)</li>
+            <li>Browser-First Sandbox, Flashcards, Quizzes, and Personal Study Lab</li>
           </ul>
+        </div>
+      </section>
+
+      <!-- Play-First Hook for Friends -->
+      <section class="game-hook-box" id="game-hook">
+        <h2>🎮 Mini-Game Hook: Secret Number Hunt</h2>
+        <p style="color: var(--text-muted); margin-top: 6px;">
+          Guess the secret number between <strong>1</strong> and <strong>20</strong> in as few tries as possible.
+        </p>
+
+        <div class="game-controls">
+          <input type="number" id="guessInput" class="game-input" min="1" max="20" placeholder="1 - 20">
+          <button class="primary-btn" id="guessBtn" onclick="submitGuess()">Guess</button>
+          <button class="secondary-btn" onclick="resetGame()">New Round</button>
+          <button class="secondary-btn" onclick="toggleGameCode()">💻 Peek at the Code</button>
+        </div>
+
+        <p id="gameFeedback" style="margin-top: 12px; font-weight: 600;">Make your first guess!</p>
+        <p id="gameStats" style="margin-top: 4px; font-size: 0.85rem; color: var(--text-muted);">Tries: 0</p>
+
+        <div id="gameCodePeek" class="code-box" style="display: none;">// How this mini-game picks a random number:
+let secret = Math.floor(Math.random() * 20) + 1;
+let tries = 0;
+
+function checkGuess(playerGuess) {
+  tries++;
+  if (playerGuess === secret) return "You got it in " + tries + " tries!";
+  return playerGuess &lt; secret ? "Too low! Try higher." : "Too high! Try lower.";
+}</div>
+      </section>
+
+      <!-- Multi-Language Expansion Structure -->
+      <section id="languages-hub" style="margin-top: 26px;">
+        <h2>🌐 Languages &amp; Hardware Structure</h2>
+        <p style="color: var(--text-muted); margin-top: 4px;">
+          Jump into Web, Python, or Arduino chapters—or open the multi-file sandbox to experiment.
+        </p>
+
+        <div class="tracks-grid">
+          <div class="track-card">
+            <span class="track-badge">READY NOW</span>
+            <h3>HTML &amp; CSS</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Page structure, layout, cards, and themes.</p>
+            <a href="avento_html_lessons.html" style="color: var(--accent); font-size: 0.85rem; font-weight: 600;">Open HTML →</a>
+          </div>
+
+          <div class="track-card">
+            <span class="track-badge">READY NOW</span>
+            <h3>JavaScript</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Interactive buttons, games, and browser logic.</p>
+            <a href="avento_js_lessons.html" style="color: var(--accent); font-size: 0.85rem; font-weight: 600;">Open JS →</a>
+          </div>
+
+          <div class="track-card">
+            <span class="track-badge">NEW CHAPTER</span>
+            <h3>Python</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Scripts, loops, functions, and mini-tools.</p>
+            <a href="avento_python_lessons.html" style="color: var(--accent); font-size: 0.85rem; font-weight: 600;">Open Python →</a>
+          </div>
+
+          <div class="track-card">
+            <span class="track-badge">NEW CHAPTER</span>
+            <h3>Arduino (C/C++)</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Pins, sensors, LEDs, and simulator-first logic.</p>
+            <a href="avento_arduino_lessons.html" style="color: var(--accent); font-size: 0.85rem; font-weight: 600;">Open Arduino →</a>
+          </div>
         </div>
       </section>
     </main>
   </div>
+
+  <script>
+    let secretNumber = Math.floor(Math.random() * 20) + 1;
+    let guessTries = 0;
+
+    function submitGuess() {
+      const input = document.getElementById('guessInput');
+      const feedback = document.getElementById('gameFeedback');
+      const stats = document.getElementById('gameStats');
+      const val = parseInt(input.value, 10);
+
+      if (isNaN(val) || val < 1 || val > 20) {
+        feedback.textContent = "Enter a number between 1 and 20.";
+        return;
+      }
+
+      guessTries++;
+      if (val === secretNumber) {
+        feedback.textContent = `🎉 Boom! You found ${secretNumber} in ${guessTries} ${guessTries === 1 ? "try" : "tries"}!`;
+      } else if (val < secretNumber) {
+        feedback.textContent = "⬆️ Too low! Go higher.";
+      } else {
+        feedback.textContent = "⬇️ Too high! Go lower.";
+      }
+      stats.textContent = `Tries: ${guessTries}`;
+      input.value = "";
+      input.focus();
+    }
+
+    function resetGame() {
+      secretNumber = Math.floor(Math.random() * 20) + 1;
+      guessTries = 0;
+      document.getElementById('guessInput').value = "";
+      document.getElementById('gameFeedback').textContent = "New round started! Guess between 1 and 20.";
+      document.getElementById('gameStats').textContent = "Tries: 0";
+    }
+
+    function toggleGameCode() {
+      const box = document.getElementById('gameCodePeek');
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    }
+  </script>
   <script src="mode.js"></script>
 </body>
 </html>

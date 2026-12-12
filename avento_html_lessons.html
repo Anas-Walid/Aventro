@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Avento - HTML Chapter</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="Aventro-removebg-preview.png">
 </head>
-<body>
+<body class="dark-theme">
   <nav class="topnav">
-    <div class="brand">
-      <img src="Aventro-removebg-preview.png" alt="Logo" height="30" width="30" onclick="location.href='avento_home.html'" style="cursor:pointer;">
+    <div class="brand" onclick="location.href='avento_home.html'">
+      <img src="Aventro-removebg-preview.png" alt="Avento Logo" height="30" width="30">
       Avento HTML
     </div>
     <div class="nav-links">
@@ -17,9 +18,11 @@
       <a href="avento_html_lessons.html" class="active">HTML</a>
       <a href="avento_css_lessons.html">CSS</a>
       <a href="avento_js_lessons.html">JavaScript</a>
-      <a href="avento_ai_assistant.html" class="ai-nav-btn">✨ AI</a>
       <a href="avento_sandbox_editor.html">Practice</a>
       <a href="avento_quizzes.html">Quiz</a>
+      <a href="avento_ai_assistant.html" class="ai-nav-btn">✨ AI</a>
+      <a href="avento_auth_portal.html" class="auth-nav-btn">🔑 Account</a>
+      <button id="theme-toggle" title="Switch Theme">🌙</button>
     </div>
   </nav>
 
@@ -41,55 +44,68 @@
       <h3>HTML Modules</h3>
       <div class="ta">
         <a href="avento_home.html">← Back to Home</a>
+        <a href="avento_flashcards.html">Study Flashcards</a>
         <a href="avento_sandbox_editor.html">Test in Sandbox</a>
+        <a href="avento_quizzes.html">Take Quiz</a>
       </div>
     </aside>
 
     <main class="content">
       <div class="lesson-tab-content" id="tab-1">
         <h1>Tab 1: Introduction to HTML</h1>
-        <p>HTML is the standard markup language for creating Web pages. Add your lesson content here.</p>
+        <p>HTML is the standard markup language for creating web pages and structuring content.</p>
         <div class="code-box">&lt;p&gt;Hello HTML&lt;/p&gt;</div>
       </div>
       <div class="lesson-tab-content" id="tab-2" style="display:none;">
         <h1>Tab 2: HTML Elements</h1>
-        <p>An HTML element is defined by a start tag, some content, and an end tag.</p>
+        <p>An HTML element usually has a start tag, content inside, and an end tag.</p>
+        <div class="code-box">&lt;h2&gt;My Title&lt;/h2&gt;</div>
       </div>
       <div class="lesson-tab-content" id="tab-3" style="display:none;">
         <h1>Tab 3: HTML Attributes</h1>
-        <p>Attributes provide additional information about HTML elements.</p>
+        <p>Attributes add extra information or settings inside an opening tag, like <code>id</code>, <code>class</code>, or <code>src</code>.</p>
+        <div class="code-box">&lt;img src="Aventro-removebg-preview.png" alt="Avento Logo"&gt;</div>
       </div>
       <div class="lesson-tab-content" id="tab-4" style="display:none;">
         <h1>Tab 4: HTML Headings</h1>
-        <p>HTML headings are defined with the <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code> tags.</p>
+        <p>Headings run from <code>&lt;h1&gt;</code> (largest) down to <code>&lt;h6&gt;</code> (smallest).</p>
+        <div class="code-box">&lt;h1&gt;Main Heading&lt;/h1&gt;
+&lt;h3&gt;Subheading&lt;/h3&gt;</div>
       </div>
       <div class="lesson-tab-content" id="tab-5" style="display:none;">
         <h1>Tab 5: HTML Paragraphs</h1>
-        <p>Paragraphs are defined with the <code>&lt;p&gt;</code> tag.</p>
+        <p>Use <code>&lt;p&gt;</code> for blocks of text and descriptions.</p>
+        <div class="code-box">&lt;p&gt;Building games and tools with code.&lt;/p&gt;</div>
       </div>
       <div class="lesson-tab-content" id="tab-6" style="display:none;">
         <h1>Tab 6: HTML Links</h1>
-        <p>Links are defined with the <code>&lt;a&gt;</code> tag and the <code>href</code> attribute.</p>
+        <p>Use <code>&lt;a href="..."&gt;</code> to connect pages or sections together.</p>
+        <div class="code-box">&lt;a href="avento_home.html"&gt;Go to Home&lt;/a&gt;</div>
       </div>
       <div class="lesson-tab-content" id="tab-7" style="display:none;">
         <h1>Tab 7: HTML Images</h1>
-        <p>Images are embedded using the <code>&lt;img&gt;</code> tag.</p>
+        <p>Embed images with <code>&lt;img&gt;</code> and always include helpful <code>alt</code> text.</p>
+        <div class="code-box">&lt;img src="Aventro-removebg-preview.png" alt="Avento mark" width="60"&gt;</div>
       </div>
       <div class="lesson-tab-content" id="tab-8" style="display:none;">
         <h1>Tab 8: HTML Tables</h1>
-        <p>Organize data in rows and columns using <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, and <code>&lt;td&gt;</code>.</p>
+        <p>Organize rows and columns using <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, and <code>&lt;td&gt;</code>.</p>
+        <div class="code-box">&lt;table&gt;&lt;tr&gt;&lt;td&gt;Level 1&lt;/td&gt;&lt;td&gt;100 pts&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</div>
       </div>
       <div class="lesson-tab-content" id="tab-9" style="display:none;">
         <h1>Tab 9: HTML Forms</h1>
-        <p>Collect user input using input fields, checkboxes, and submit buttons.</p>
+        <p>Collect user inputs like numbers, text, and button clicks.</p>
+        <div class="code-box">&lt;input type="number" placeholder="1-20"&gt;&lt;button&gt;Submit&lt;/button&gt;</div>
       </div>
       <div class="lesson-tab-content" id="tab-10" style="display:none;">
         <h1>Tab 10: Semantic HTML</h1>
-        <p>Use meaningful tags like <code>&lt;header&gt;</code>, <code>&lt;article&gt;</code>, and <code>&lt;footer&gt;</code>.</p>
+        <p>Use descriptive tags like <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, and <code>&lt;aside&gt;</code> for clear structure.</p>
+        <div class="code-box">&lt;main&gt;&lt;section&gt;Lesson Content&lt;/section&gt;&lt;/main&gt;</div>
       </div>
     </main>
   </div>
 
+  <script src="lesson_games.js"></script>
   <script>
     function switchTab(num) {
       for (let i = 1; i <= 10; i++) {
@@ -100,6 +116,7 @@
         btn.classList.toggle('active', idx === num - 1);
       });
     }
+    initAventoLessonGames('html');
   </script>
   <script src="mode.js"></script>
 </body>

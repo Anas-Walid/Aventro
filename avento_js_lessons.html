@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Avento - JavaScript Chapter</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="Aventro-removebg-preview.png">
 </head>
-<body>
+<body class="dark-theme">
   <nav class="topnav">
-    <div class="brand">
-      <img src="Aventro-removebg-preview.png" alt="Logo" height="30" width="30" onclick="location.href='avento_home.html'" style="cursor:pointer;">
+    <div class="brand" onclick="location.href='avento_home.html'">
+      <img src="Aventro-removebg-preview.png" alt="Avento Logo" height="30" width="30">
       Avento JS
     </div>
     <div class="nav-links">
@@ -17,9 +18,11 @@
       <a href="avento_html_lessons.html">HTML</a>
       <a href="avento_css_lessons.html">CSS</a>
       <a href="avento_js_lessons.html" class="active">JavaScript</a>
-      <a href="avento_ai_assistant.html" class="ai-nav-btn">✨ AI</a>
       <a href="avento_sandbox_editor.html">Practice</a>
       <a href="avento_quizzes.html">Quiz</a>
+      <a href="avento_ai_assistant.html" class="ai-nav-btn">✨ AI</a>
+      <a href="avento_auth_portal.html" class="auth-nav-btn">🔑 Account</a>
+      <button id="theme-toggle" title="Switch Theme">🌙</button>
     </div>
   </nav>
 
@@ -41,25 +44,76 @@
       <h3>JS Modules</h3>
       <div class="ta">
         <a href="avento_home.html">← Back to Home</a>
+        <a href="avento_flashcards.html">Study Flashcards</a>
         <a href="avento_sandbox_editor.html">Test in Sandbox</a>
+        <a href="avento_quizzes.html">Take Quiz</a>
       </div>
     </aside>
 
     <main class="content">
       <div class="lesson-tab-content" id="tab-1">
         <h1>Tab 1: Intro to JavaScript</h1>
-        <p>JavaScript brings interactivity to websites[cite: 19]. Add your lesson notes here.</p>
+        <p>JavaScript adds logic, scores, and interactivity to pages and games.</p>
         <div class="code-box">console.log("Hello Avento");</div>
       </div>
-      <div class="lesson-tab-content" id="tab-2" style="display:none;"><h1>Tab 2: Variables & Data Types</h1><p>Learn let, const, strings, numbers, and booleans.</p></div>
-      <div class="lesson-tab-content" id="tab-3" style="display:none;"><h1>Tab 3: Functions</h1><p>Write reusable blocks of code and arrow functions.</p></div>
-      <div class="lesson-tab-content" id="tab-4" style="display:none;"><h1>Tab 4: Conditionals</h1><p>Control flow using if, else, and switch statements.</p></div>
-      <div class="lesson-tab-content" id="tab-5" style="display:none;"><h1>Tab 5: Loops</h1><p>Automate repetitive tasks with for and while loops.</p></div>
-      <div class="lesson-tab-content" id="tab-6" style="display:none;"><h1>Tab 6: Arrays</h1><p>Store and manipulate lists of data efficiently.</p></div>
-      <div class="lesson-tab-content" id="tab-7" style="display:none;"><h1>Tab 7: Objects</h1><p>Model real-world entities with key-value pairs.</p></div>
-      <div class="lesson-tab-content" id="tab-8" style="display:none;"><h1>Tab 8: DOM Manipulation</h1><p>Select and update HTML elements dynamically[cite: 19].</p></div>
-      <div class="lesson-tab-content" id="tab-9" style="display:none;"><h1>Tab 9: Event Listeners</h1><p>Respond to user clicks, keyboard input, and mouse movement.</p></div>
-      <div class="lesson-tab-content" id="tab-10" style="display:none;"><h1>Tab 10: Fetch API & Async</h1><p>Retrieve live data from external servers asynchronously.</p></div>
+      <div class="lesson-tab-content" id="tab-2" style="display:none;">
+        <h1>Tab 2: Variables &amp; Data Types</h1>
+        <p>Use <code>let</code> for values that change and <code>const</code> for values that stay fixed.</p>
+        <div class="code-box">let score = 0;
+const gameName = "Secret Number Hunt";</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-3" style="display:none;">
+        <h1>Tab 3: Functions</h1>
+        <p>Group reusable actions into functions so you don't repeat code.</p>
+        <div class="code-box">function addPoints(pts) {
+  score += pts;
+  return score;
+}</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-4" style="display:none;">
+        <h1>Tab 4: Conditionals</h1>
+        <p>Make decisions in games and apps using <code>if</code>, <code>else if</code>, and <code>else</code>.</p>
+        <div class="code-box">if (guess === secret) {
+  alert("You win!");
+}</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-5" style="display:none;">
+        <h1>Tab 5: Loops</h1>
+        <p>Repeat actions automatically with <code>for</code> or <code>while</code> loops.</p>
+        <div class="code-box">for (let i = 1; i &lt;= 5; i++) {
+  console.log("Level " + i);
+}</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-6" style="display:none;">
+        <h1>Tab 6: Arrays</h1>
+        <p>Store ordered lists of items like high scores, words, or levels.</p>
+        <div class="code-box">const languages = ["HTML", "CSS", "JavaScript", "Python"];</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-7" style="display:none;">
+        <h1>Tab 7: Objects</h1>
+        <p>Group related properties together in key-value pairs.</p>
+        <div class="code-box">const player = { name: "Alex", level: 3, active: true };</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-8" style="display:none;">
+        <h1>Tab 8: DOM Manipulation</h1>
+        <p>Read or update text, styles, and elements on the live webpage.</p>
+        <div class="code-box">document.getElementById("gameFeedback").textContent = "Nice guess!";</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-9" style="display:none;">
+        <h1>Tab 9: Event Listeners</h1>
+        <p>React to clicks, key presses, and form submissions.</p>
+        <div class="code-box">btn.addEventListener("click", () =&gt; {
+  console.log("Button clicked!");
+});</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-10" style="display:none;">
+        <h1>Tab 10: Fetch API &amp; Async</h1>
+        <p>Request data from external web APIs asynchronously with <code>fetch</code> and <code>async/await</code>.</p>
+        <div class="code-box">async function loadData(url) {
+  const res = await fetch(url);
+  return await res.json();
+}</div>
+      </div>
     </main>
   </div>
 

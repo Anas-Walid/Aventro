@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Avento - CSS Chapter</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="Aventro-removebg-preview.png">
 </head>
-<body>
+<body class="dark-theme">
   <nav class="topnav">
-    <div class="brand">
-      <img src="Aventro-removebg-preview.png" alt="Logo" height="30" width="30" onclick="location.href='avento_home.html'" style="cursor:pointer;">
+    <div class="brand" onclick="location.href='avento_home.html'">
+      <img src="Aventro-removebg-preview.png" alt="Avento Logo" height="30" width="30">
       Avento CSS
     </div>
     <div class="nav-links">
@@ -17,9 +18,11 @@
       <a href="avento_html_lessons.html">HTML</a>
       <a href="avento_css_lessons.html" class="active">CSS</a>
       <a href="avento_js_lessons.html">JavaScript</a>
-      <a href="avento_ai_assistant.html" class="ai-nav-btn">✨ AI</a>
       <a href="avento_sandbox_editor.html">Practice</a>
       <a href="avento_quizzes.html">Quiz</a>
+      <a href="avento_ai_assistant.html" class="ai-nav-btn">✨ AI</a>
+      <a href="avento_auth_portal.html" class="auth-nav-btn">🔑 Account</a>
+      <button id="theme-toggle" title="Switch Theme">🌙</button>
     </div>
   </nav>
 
@@ -41,28 +44,68 @@
       <h3>CSS Modules</h3>
       <div class="ta">
         <a href="avento_home.html">← Back to Home</a>
+        <a href="avento_flashcards.html">Study Flashcards</a>
         <a href="avento_sandbox_editor.html">Test in Sandbox</a>
+        <a href="avento_quizzes.html">Take Quiz</a>
       </div>
     </aside>
 
     <main class="content">
       <div class="lesson-tab-content" id="tab-1">
         <h1>Tab 1: CSS Syntax</h1>
-        <p>A CSS rule consists of a selector and a declaration block[cite: 17]. Add lessons here.</p>
-        <div class="code-box">h1 { color: blue; font-size: 24px; }</div>
+        <p>A CSS rule pairs a selector with property-value declarations inside curly braces.</p>
+        <div class="code-box">h1 { color: #ffae00; font-size: 28px; }</div>
       </div>
-      <div class="lesson-tab-content" id="tab-2" style="display:none;"><h1>Tab 2: Selectors</h1><p>Learn element, class, and ID selectors.</p></div>
-      <div class="lesson-tab-content" id="tab-3" style="display:none;"><h1>Tab 3: Colors & Backgrounds</h1><p>Explore HEX, RGB, and HSL color values.</p></div>
-      <div class="lesson-tab-content" id="tab-4" style="display:none;"><h1>Tab 4: The Box Model</h1><p>Understand content, padding, border, and margin.</p></div>
-      <div class="lesson-tab-content" id="tab-5" style="display:none;"><h1>Tab 5: Spacing</h1><p>Master precise layout alignment.</p></div>
-      <div class="lesson-tab-content" id="tab-6" style="display:none;"><h1>Tab 6: Flexbox Layout</h1><p>Build flexible one-dimensional layouts with ease.</p></div>
-      <div class="lesson-tab-content" id="tab-7" style="display:none;"><h1>Tab 7: CSS Grid</h1><p>Design complex two-dimensional web grids.</p></div>
-      <div class="lesson-tab-content" id="tab-8" style="display:none;"><h1>Tab 8: Transitions & Animations</h1><p>Add smooth keyframe animations and interactive hover effects.</p></div>
-      <div class="lesson-tab-content" id="tab-9" style="display:none;"><h1>Tab 9: Responsive Design</h1><p>Adapt layouts for mobile phones and tablets.</p></div>
-      <div class="lesson-tab-content" id="tab-10" style="display:none;"><h1>Tab 10: CSS Variables</h1><p>Manage themes using custom properties (:root).</p></div>
+      <div class="lesson-tab-content" id="tab-2" style="display:none;">
+        <h1>Tab 2: Selectors</h1>
+        <p>Target elements by tag name, <code>.class</code>, or <code>#id</code>.</p>
+        <div class="code-box">.card { border-radius: 12px; }</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-3" style="display:none;">
+        <h1>Tab 3: Colors &amp; Backgrounds</h1>
+        <p>Style surfaces and text with HEX codes, RGB/RGBA, or HSL.</p>
+        <div class="code-box">.badge { background: #ffae00; color: #0f172a; }</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-4" style="display:none;">
+        <h1>Tab 4: The Box Model</h1>
+        <p>Every element is a box made of content, padding, border, and outer margin.</p>
+        <div class="code-box">.box { padding: 16px; border: 1px solid #323438; margin: 12px; }</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-5" style="display:none;">
+        <h1>Tab 5: Margins &amp; Padding</h1>
+        <p>Padding creates space inside a box; margin creates space outside it.</p>
+        <div class="code-box">.btn { padding: 10px 18px; margin-top: 8px; }</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-6" style="display:none;">
+        <h1>Tab 6: Flexbox Layout</h1>
+        <p>Align items cleanly in a row or column with <code>display: flex</code>.</p>
+        <div class="code-box">.row { display: flex; gap: 12px; align-items: center; }</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-7" style="display:none;">
+        <h1>Tab 7: CSS Grid</h1>
+        <p>Build responsive cards and multi-column layouts using <code>display: grid</code>.</p>
+        <div class="code-box">.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-8" style="display:none;">
+        <h1>Tab 8: Transitions &amp; Animations</h1>
+        <p>Smooth hover states and keyframe motion make games and UI feel alive.</p>
+        <div class="code-box">.btn { transition: transform 0.2s ease; }
+.btn:hover { transform: translateY(-2px); }</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-9" style="display:none;">
+        <h1>Tab 9: Media Queries</h1>
+        <p>Adjust layouts automatically for smaller screens like phones and tablets.</p>
+        <div class="code-box">@media (max-width: 700px) { .layout { flex-direction: column; } }</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-10" style="display:none;">
+        <h1>Tab 10: CSS Variables</h1>
+        <p>Store theme colors in <code>:root</code> so dark and light modes stay consistent.</p>
+        <div class="code-box">:root { --accent: #ffae00; }</div>
+      </div>
     </main>
   </div>
 
+<script src="lesson_games.js"></script>
   <script>
     function switchTab(num) {
       for (let i = 1; i <= 10; i++) {
@@ -72,6 +115,7 @@
         btn.classList.toggle('active', idx === num - 1);
       });
     }
+    initAventoLessonGames('js');
   </script>
   <script src="mode.js"></script>
 </body>

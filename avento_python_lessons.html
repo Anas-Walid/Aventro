@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avento - Python Chapter</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="Aventro-removebg-preview.png">
+</head>
+<body class="dark-theme">
+  <nav class="topnav">
+    <div class="brand" onclick="location.href='avento_home.html'">
+      <img src="Aventro-removebg-preview.png" alt="Avento Logo" height="30" width="30">
+      Avento Python
+    </div>
+    <div class="nav-links">
+      <a href="avento_home.html">Home</a>
+      <a href="avento_html_lessons.html">HTML</a>
+      <a href="avento_css_lessons.html">CSS</a>
+      <a href="avento_js_lessons.html">JavaScript</a>
+      <a href="avento_python_lessons.html" class="active">Python</a>
+      <a href="avento_arduino_lessons.html">Arduino</a>
+      <a href="avento_sandbox_editor.html">Practice</a>
+      <a href="avento_quizzes.html">Quiz</a>
+      <a href="avento_ai_assistant.html" class="ai-nav-btn">✨ AI</a>
+      <a href="avento_auth_portal.html" class="auth-nav-btn">🔑 Account</a>
+      <button id="theme-toggle" title="Switch Theme">🌙</button>
+    </div>
+  </nav>
+
+  <div class="tab">
+    <button class="tablinks active" onclick="switchTab(1)">1. Intro &amp; Print</button>
+    <button class="tablinks" onclick="switchTab(2)">2. Variables</button>
+    <button class="tablinks" onclick="switchTab(3)">3. User Input</button>
+    <button class="tablinks" onclick="switchTab(4)">4. If / Else</button>
+    <button class="tablinks" onclick="switchTab(5)">5. Loops</button>
+    <button class="tablinks" onclick="switchTab(6)">6. Lists</button>
+    <button class="tablinks" onclick="switchTab(7)">7. Dictionaries</button>
+    <button class="tablinks" onclick="switchTab(8)">8. Functions</button>
+    <button class="tablinks" onclick="switchTab(9)">9. Modules</button>
+    <button class="tablinks" onclick="switchTab(10)">10. Mini Tools</button>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h3>Python Modules</h3>
+      <div class="ta">
+        <a href="avento_home.html">← Back to Home</a>
+        <a href="avento_arduino_lessons.html">Next: Arduino Chapter →</a>
+        <a href="avento_flashcards.html">Study Flashcards</a>
+        <a href="avento_quizzes.html">Take Quiz</a>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="lesson-tab-content" id="tab-1">
+        <h1>Tab 1: Intro &amp; Print in Python</h1>
+        <p>Python uses clean indentation instead of curly braces and makes printing output super direct.</p>
+        <div class="code-box">print("Hello from Avento Python!")</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-2" style="display:none;">
+        <h1>Tab 2: Variables &amp; Types</h1>
+        <p>Assign values directly with <code>=</code>; Python automatically tracks strings, integers, floats, and booleans.</p>
+        <div class="code-box">player_name = "Nova"
+score = 150
+is_ready = True</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-3" style="display:none;">
+        <h1>Tab 3: User Input</h1>
+        <p>Use <code>input()</code> to ask the user a question, and convert text to numbers with <code>int()</code> when doing math.</p>
+        <div class="code-box">guess = int(input("Pick a number (1-20): "))
+print("You picked:", guess)</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-4" style="display:none;">
+        <h1>Tab 4: If / Elif / Else</h1>
+        <p>Branch your program logic depending on conditions using <code>if</code>, <code>elif</code>, and <code>else</code>.</p>
+        <div class="code-box">if score &gt;= 100:
+    print("Level cleared!")
+else:
+    print("Keep practicing!")</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-5" style="display:none;">
+        <h1>Tab 5: Loops (For &amp; While)</h1>
+        <p>Repeat steps cleanly with <code>for item in list:</code> or <code>range()</code>.</p>
+        <div class="code-box">for step in range(1, 6):
+    print("Step", step)</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-6" style="display:none;">
+        <h1>Tab 6: Lists</h1>
+        <p>Lists hold ordered items that you can append to, index, or loop through.</p>
+        <div class="code-box">tools = ["timer", "quiz", "notes"]
+tools.append("tracker")
+print(tools[0])</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-7" style="display:none;">
+        <h1>Tab 7: Dictionaries</h1>
+        <p>Store labeled data in <code>key: value</code> pairs for fast lookup.</p>
+        <div class="code-box">bot = {"name": "Avento", "version": 1, "active": True}
+print(bot["name"])</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-8" style="display:none;">
+        <h1>Tab 8: Functions</h1>
+        <p>Define reusable blocks with <code>def</code> and return results with <code>return</code>.</p>
+        <div class="code-box">def double_points(pts):
+    return pts * 2
+
+print(double_points(25))</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-9" style="display:none;">
+        <h1>Tab 9: Modules &amp; Built-ins</h1>
+        <p>Import standard modules like <code>random</code> or <code>time</code> to add randomness and delays.</p>
+        <div class="code-box">import random
+
+secret = random.randint(1, 20)
+print("Secret generated:", secret)</div>
+      </div>
+      <div class="lesson-tab-content" id="tab-10" style="display:none;">
+        <h1>Tab 10: Building Practical Mini-Tools</h1>
+        <p>Combine inputs, conditions, and loops into small everyday scripts like study timers, quizzes, or score trackers.</p>
+        <div class="code-box">tasks = []
+while len(tasks) &lt; 2:
+    t = input("Add a study task: ")
+    tasks.append(t)
+print("Today's tasks:", tasks)</div>
+      </div>
+    </main>
+  </div>
+
+  <script src="lesson_games.js"></script>
+  <script>
+    function switchTab(num) {
+      for (let i = 1; i <= 10; i++) {
+        document.getElementById('tab-' + i).style.display = (i === num) ? 'block' : 'none';
+      }
+      document.querySelectorAll('.tablinks').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === num - 1);
+      });
+    }
+    initAventoLessonGames('python');
+  </script>
+  <script src="mode.js"></script>
+</body>
+</html>

@@ -3,75 +3,636 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Avento - Code Sandbox</title>
+  <title>Avento - Multi-File Code Sandbox</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="Aventro-removebg-preview.png">
+  <style>
+    body {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sandbox-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-main, #0f172a);
+      height: calc(100vh - 60px);
+    }
+
+    .sandbox-header {
+      min-height: 52px;
+      background: var(--bg-sidebar, #1e293b);
+      border-bottom: 1px solid var(--border-color, #334155);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .file-tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .file-tab {
+      background: var(--bg-card, #1e293b);
+      border: 1px solid var(--border-color, #334155);
+      color: var(--text-muted, #94a3b8);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .file-tab:hover {
+      background: var(--bg-hover, rgba(255, 255, 255, 0.06));
+      color: var(--text-primary, #f8fafc);
+    }
+
+    .file-tab.active {
+      background: rgba(255, 174, 0, 0.14);
+      color: var(--accent, #ffae00);
+      border-color: var(--accent, #ffae00);
+    }
+
+    .delete-file-x {
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+      padding: 0 2px;
+      border-radius: 4px;
+      line-height: 1;
+    }
+
+    .delete-file-x:hover {
+      color: #ef4444;
+      background: rgba(239, 68, 68, 0.15);
+    }
+
+    .add-file-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .sandbox-select,
+    .sandbox-name-input {
+      background: var(--bg-input, #1e293b);
+      color: var(--text-primary, #f8fafc);
+      border: 1px solid var(--border-color, #334155);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    .sandbox-name-input {
+      width: 140px;
+    }
+
+    .sandbox-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sandbox-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .sandbox-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-add {
+      background: var(--bg-card, #1e293b);
+      color: var(--accent, #ffae00);
+      border: 1px solid var(--accent, #ffae00);
+    }
+
+    .btn-run {
+      background: linear-gradient(135deg, #ffae00, #e69d00);
+      color: #0f172a;
+    }
+
+    .btn-reset {
+      background: var(--bg-card, #1e293b);
+      color: var(--text-primary, #f8fafc);
+      border: 1px solid var(--border-color, #334155);
+    }
+
+    .sandbox-workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: calc(100% - 52px);
+      overflow: hidden;
+    }
+
+    .editor-pane {
+      background: #0d1117;
+      border-right: 1px solid var(--border-color, #334155);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .editor-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: #161b22;
+      border-bottom: 1px solid #30363d;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .code-input {
+      width: 100%;
+      flex: 1;
+      background: transparent;
+      color: #e6edf3;
+      border: none;
+      outline: none;
+      padding: 18px;
+      font-family: 'Fira Code', 'Cascadia Code', Consolas, Monaco, monospace;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      resize: none;
+      tab-size: 2;
+    }
+
+    .preview-pane {
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: auto;
+    }
+
+    .preview-status {
+      position: absolute;
+      top: 10px;
+      right: 16px;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(8px);
+      color: #38bdf8;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-family: monospace;
+      pointer-events: none;
+      z-index: 10;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #ffffff;
+    }
+
+    .non-web-preview {
+      width: 100%;
+      height: 100%;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 24px;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .non-web-code {
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 16px;
+      font-family: 'Fira Code', Consolas, monospace;
+      font-size: 0.88rem;
+      color: #38bdf8;
+      white-space: pre-wrap;
+      overflow: auto;
+    }
+
+    @media (max-width: 900px) {
+      .sandbox-workspace {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+      }
+      .editor-pane {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color, #334155);
+      }
+    }
+  </style>
 </head>
-<body>
+<body class="dark-theme">
+
   <nav class="topnav">
-    <div class="brand">
-      <img src="Aventro-removebg-preview.png" alt="Logo" height="30" width="30" onclick="location.href='avento_home.html'" style="cursor:pointer;">
-      Avento Sandbox
+    <div class="brand" onclick="location.href='avento_home.html'">
+      <img src="Aventro-removebg-preview.png" alt="Avento Logo" height="30" width="30">
+      Avento Studio
     </div>
     <div class="nav-links">
       <a href="avento_home.html">Home</a>
       <a href="avento_html_lessons.html">HTML</a>
       <a href="avento_css_lessons.html">CSS</a>
       <a href="avento_js_lessons.html">JavaScript</a>
-      <a href="avento_ai_assistant.html" class="ai-nav-btn">✨ AI</a>
+      <a href="avento_python_lessons.html">Python</a>
+      <a href="avento_arduino_lessons.html">Arduino</a>
       <a href="avento_sandbox_editor.html" class="active">Practice</a>
       <a href="avento_quizzes.html">Quiz</a>
+      <a href="avento_ai_assistant.html" class="ai-nav-btn">✨ AI Assistant</a>
+      <a href="avento_auth_portal.html" class="auth-nav-btn">🔑 Account</a>
+      <button id="theme-toggle" title="Switch Theme">🌙</button>
     </div>
   </nav>
 
-  <div class="layout" style="padding: 20px; max-width: 1400px; margin: 0 auto; display:block;">
-    <main class="content" style="width: 100%;">
-      <h1>Interactive Code Sandbox</h1>
-      <p>Test your HTML, CSS, and JavaScript live[cite: 21].</p>
-      
-      <div class="sandbox" style="margin-top: 15px; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card); overflow:hidden;">
-        <div class="tabs" style="display:flex; gap:10px; padding:10px; background:var(--bg-sidebar);">
-          <button class="tab active" onclick="switchEditor('html')" id="btn-html">HTML</button>
-          <button class="tab" onclick="switchEditor('css')" id="btn-css">CSS</button>
-          <button class="tab" onclick="switchEditor('js')" id="btn-js">JavaScript</button>
-        </div>
-        <div class="workspace" style="display:grid; grid-template-columns: 1fr 1fr; min-height:450px;">
-          <div class="editor" style="background:#0a1422; padding:10px;">
-            <textarea id="codeHtml" style="width:100%; height:400px; background:#0a1422; color:#fff; border:none; outline:none; font-family:monospace; resize:none;">&lt;div class="card"&gt;
-  <h2>Hello Avento</h2>
-  &lt;p&gt;Edit code and click Run!&lt;/p&gt;
-&lt;/div&gt;</textarea>
-            <textarea id="codeCss" style="width:100%; height:400px; background:#0a1422; color:#fff; border:none; outline:none; font-family:monospace; resize:none; display:none;">body { font-family: sans-serif; display:grid; place-items:center; height:100vh; background:#111; color:#fff; }
-.card { padding:20px; background:#222; border-radius:10px; border:1px solid #444; }</textarea>
-            <textarea id="codeJs" style="width:100%; height:400px; background:#0a1422; color:#fff; border:none; outline:none; font-family:monospace; resize:none; display:none;">console.log("Sandbox active");</textarea>
-            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:10px;">
-              <button onclick="runCode()" class="primary-btn" style="padding:8px 16px;">Run Code</button>
-            </div>
-          </div>
-          <div class="preview" style="background:#fff;">
-            <iframe id="previewFrame" style="width:100%; height:100%; border:none;" title="Preview"></iframe>
-          </div>
-        </div>
+  <div class="sandbox-container">
+    <div class="sandbox-header">
+      <div class="file-tabs-bar" id="fileTabsBar"></div>
+
+      <div class="add-file-controls">
+        <input type="text" id="newFileName" class="sandbox-name-input" placeholder="file name...">
+        <select id="newFileLang" class="sandbox-select" title="Choose Language">
+          <option value="html">HTML</option>
+          <option value="css">CSS</option>
+          <option value="js">JavaScript</option>
+          <option value="python">Python</option>
+          <option value="arduino">Arduino (C/C++)</option>
+        </select>
+        <button type="button" class="sandbox-btn btn-add" onclick="createNewFile()">＋ Add File</button>
       </div>
-    </main>
+
+      <div class="sandbox-actions">
+        <button type="button" class="sandbox-btn btn-reset" onclick="resetSandbox()">↺ Reset</button>
+        <button type="button" class="sandbox-btn btn-run" onclick="runCode()">▶ Run Live</button>
+      </div>
+    </div>
+
+    <div class="sandbox-workspace">
+      <div class="editor-pane">
+        <div class="editor-meta-bar">
+          <span id="activeFileLabel">Editing: index.html</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label for="activeFileLang" style="font-size:0.78rem;">Language:</label>
+            <select id="activeFileLang" class="sandbox-select" onchange="changeActiveFileLanguage(this.value)">
+              <option value="html">HTML</option>
+              <option value="css">CSS</option>
+              <option value="js">JavaScript</option>
+              <option value="python">Python</option>
+              <option value="arduino">Arduino (C/C++)</option>
+            </select>
+          </div>
+        </div>
+        <textarea id="codeEditor" class="code-input" spellcheck="false" placeholder="Write code here..."></textarea>
+      </div>
+
+      <div class="preview-pane" id="previewPane">
+        <div class="preview-status" id="previewStatus">● Live Preview</div>
+        <iframe id="previewFrame" title="Sandbox Output"></iframe>
+        <div class="non-web-preview" id="nonWebPreview" style="display:none;"></div>
+      </div>
+    </div>
   </div>
 
   <script>
-    function switchEditor(type) {
-      document.getElementById('codeHtml').style.display = (type === 'html') ? 'block' : 'none';
-      document.getElementById('codeCss').style.display = (type === 'css') ? 'block' : 'none';
-      document.getElementById('codeJs').style.display = (type === 'js') ? 'block' : 'none';
-      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-      document.getElementById('btn-' + type).classList.add('active');
+    const SANDBOX_STORAGE_KEY = "aventoSandboxFilesV1";
+
+    const LANGUAGE_TEMPLATES = {
+      html: `<div class="card">
+  <div class="badge">Avento Sandbox</div>
+  <h2>Build Modern Apps</h2>
+  <p>Combine HTML, CSS, and JavaScript in real-time.</p>
+  <button class="interactive-btn" onclick="triggerEffect()">Interactive Click</button>
+</div>`,
+      css: `body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #f8fafc;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 32px;
+  border-radius: 16px;
+  text-align: center;
+  max-width: 360px;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(255, 174, 0, 0.2);
+  color: #ffae00;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.interactive-btn {
+  margin-top: 16px;
+  background: #ffae00;
+  color: #0f172a;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}`,
+      js: `function triggerEffect() {
+  const card = document.querySelector('.card');
+  if (card) card.style.borderColor = '#ffae00';
+  alert('🎉 Hello from Avento JavaScript!');
+}`,
+      python: `# Python Mini-Script in Avento Sandbox
+name = "Avento"
+points = 50
+
+def add_points(current, bonus):
+    return current + bonus
+
+print(f"{name} total points:", add_points(points, 25))`,
+      arduino: `// Arduino Sketch in Avento Sandbox
+const int ledPin = 13;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(ledPin, HIGH);
+  delay(500);
+  digitalWrite(ledPin, LOW);
+  delay(500);
+}`
+    };
+
+    const EXTENSION_BY_LANG = {
+      html: ".html",
+      css: ".css",
+      js: ".js",
+      python: ".py",
+      arduino: ".ino"
+    };
+
+    function getDefaultFiles() {
+      return [
+        { id: "f_html", name: "index.html", lang: "html", content: LANGUAGE_TEMPLATES.html },
+        { id: "f_css", name: "styles.css", lang: "css", content: LANGUAGE_TEMPLATES.css },
+        { id: "f_js", name: "app.js", lang: "js", content: LANGUAGE_TEMPLATES.js }
+      ];
     }
+
+    let files = loadFiles();
+    let activeFileId = files[0] ? files[0].id : null;
+
+    function loadFiles() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(SANDBOX_STORAGE_KEY));
+        if (Array.isArray(saved) && saved.length > 0) return saved;
+      } catch (e) {}
+      return getDefaultFiles();
+    }
+
+    function saveFiles() {
+      localStorage.setItem(SANDBOX_STORAGE_KEY, JSON.stringify(files));
+    }
+
+    function getActiveFile() {
+      return files.find(f => f.id === activeFileId) || files[0] || null;
+    }
+
+    function renderTabs() {
+      const bar = document.getElementById("fileTabsBar");
+      bar.innerHTML = "";
+
+      files.forEach(file => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "file-tab" + (file.id === activeFileId ? " active" : "");
+
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = `${file.name} (${file.lang.toUpperCase()})`;
+        nameSpan.addEventListener("click", () => selectFile(file.id));
+        btn.appendChild(nameSpan);
+
+        if (files.length > 1) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "delete-file-x";
+          delBtn.title = `Delete ${file.name}`;
+          delBtn.textContent = "✕";
+          delBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            deleteFile(file.id);
+          });
+          btn.appendChild(delBtn);
+        }
+
+        bar.appendChild(btn);
+      });
+    }
+
+    function selectFile(id) {
+      activeFileId = id;
+      const file = getActiveFile();
+      const editor = document.getElementById("codeEditor");
+      const langSelect = document.getElementById("activeFileLang");
+      const label = document.getElementById("activeFileLabel");
+
+      if (!file) {
+        editor.value = "";
+        label.textContent = "No file selected";
+        return;
+      }
+
+      editor.value = file.content;
+      langSelect.value = file.lang;
+      label.textContent = `Editing: ${file.name}`;
+      renderTabs();
+      runCode();
+    }
+
+    function createNewFile() {
+      const nameInput = document.getElementById("newFileName");
+      const langSelect = document.getElementById("newFileLang");
+      const chosenLang = langSelect.value;
+      const ext = EXTENSION_BY_LANG[chosenLang] || ".txt";
+
+      let rawName = nameInput.value.trim();
+      if (!rawName) {
+        rawName = `file_${files.length + 1}${ext}`;
+      } else if (!rawName.includes(".")) {
+        rawName += ext;
+      }
+
+      const newFile = {
+        id: "f_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        name: rawName,
+        lang: chosenLang,
+        content: LANGUAGE_TEMPLATES[chosenLang] || ""
+      };
+
+      files.push(newFile);
+      activeFileId = newFile.id;
+      nameInput.value = "";
+      saveFiles();
+      selectFile(newFile.id);
+    }
+
+    function deleteFile(id) {
+      if (files.length <= 1) {
+        alert("Keep at least one file open in the sandbox.");
+        return;
+      }
+      const target = files.find(f => f.id === id);
+      if (target && !confirm(`Delete "${target.name}"?`)) return;
+
+      files = files.filter(f => f.id !== id);
+      if (activeFileId === id) {
+        activeFileId = files[0].id;
+      }
+      saveFiles();
+      selectFile(activeFileId);
+    }
+
+    function changeActiveFileLanguage(newLang) {
+      const file = getActiveFile();
+      if (!file) return;
+      file.lang = newLang;
+
+      const ext = EXTENSION_BY_LANG[newLang] || ".txt";
+      const baseName = file.name.includes(".") ? file.name.slice(0, file.name.lastIndexOf(".")) : file.name;
+      file.name = baseName + ext;
+
+      if (!file.content.trim()) {
+        file.content = LANGUAGE_TEMPLATES[newLang] || "";
+        document.getElementById("codeEditor").value = file.content;
+      }
+
+      document.getElementById("activeFileLabel").textContent = `Editing: ${file.name}`;
+      saveFiles();
+      renderTabs();
+      runCode();
+    }
+
+    document.getElementById("codeEditor").addEventListener("input", (e) => {
+      const file = getActiveFile();
+      if (!file) return;
+      file.content = e.target.value;
+      saveFiles();
+    });
+
     function runCode() {
-      const h = document.getElementById('codeHtml').value;
-      const c = document.getElementById('codeCss').value;
-      const j = document.getElementById('codeJs').value;
-      const doc = `<style>${c}</style>${h}<script>${j}<\/script>`;
-      document.getElementById('previewFrame').srcdoc = doc;
+      const file = getActiveFile();
+      const iframe = document.getElementById("previewFrame");
+      const nonWebBox = document.getElementById("nonWebPreview");
+      const status = document.getElementById("previewStatus");
+
+      const htmlCode = files.filter(f => f.lang === "html").map(f => f.content).join("\n");
+      const cssCode = files.filter(f => f.lang === "css").map(f => f.content).join("\n");
+      const jsCode = files.filter(f => f.lang === "js").map(f => f.content).join("\n");
+
+      if (file && (file.lang === "python" || file.lang === "arduino")) {
+        iframe.style.display = "none";
+        nonWebBox.style.display = "flex";
+        const langTitle = file.lang === "python" ? "Python" : "Arduino (C/C++)";
+        nonWebBox.innerHTML = `
+          <h3>${langTitle} Code View: ${escapeHtml(file.name)}</h3>
+          <p style="color:#94a3b8; font-size:0.88rem;">
+            Live browser preview runs HTML, CSS, and JavaScript. You can edit your ${langTitle} code on the left, copy it below, and test it in a Python runner or Arduino simulator.
+          </p>
+          <pre class="non-web-code">${escapeHtml(file.content)}</pre>
+        `;
+      } else {
+        nonWebBox.style.display = "none";
+        iframe.style.display = "block";
+        iframe.srcdoc = `
+          <!doctype html>
+          <html>
+            <head>
+              <style>${cssCode}</style>
+            </head>
+            <body>
+              ${htmlCode}
+              <script>
+                try {
+                  ${jsCode}
+                } catch (err) {
+                  console.error(err);
+                }
+              <\/script>
+            </body>
+          </html>
+        `;
+      }
+
+      status.style.color = "#ffae00";
+      status.textContent = "● Executed";
+      setTimeout(() => {
+        status.style.color = "#38bdf8";
+        status.textContent = "● Live Preview";
+      }, 900);
     }
-    runCode();
+
+    function resetSandbox() {
+      if (confirm("Reset all sandbox files back to the default starter files?")) {
+        localStorage.removeItem(SANDBOX_STORAGE_KEY);
+        files = getDefaultFiles();
+        activeFileId = files[0].id;
+        saveFiles();
+        selectFile(activeFileId);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    // Initialize sandbox
+    selectFile(activeFileId);
   </script>
-  <script></script>
+  <script src="mode.js"></script>
 </body>
 </html>
